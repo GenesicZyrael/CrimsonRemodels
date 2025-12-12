@@ -23,11 +23,11 @@ function s.initial_effect(c)
 	e2:SetCode(EVENT_SPSUMMON_SUCCESS)
 	e2:SetProperty(EFFECT_FLAG_CARD_TARGET)
 	e2:SetCountLimit(1,{id,0})
-	e2:SetCondition(s.condition)
+	e2:SetCondition(Condition.IsPendulumSummoned)
 	-- e2:SetTarget(s.target(rittg))
 	e2:SetTarget(Ritual.Target(rparams))
 	e2:SetOperation(Ritual.Operation(rparams))
-	c:RegisterEffect(e2,false,CUSTOM_REGISTER_ZEFRA)
+	c:RegisterEffect(e2)
 	--splimit
 	local e3=Effect.CreateEffect(c)
 	e3:SetType(EFFECT_TYPE_FIELD)
@@ -47,9 +47,6 @@ end
 function s.splimit(e,c,sump,sumtype,sumpos,targetp)
 	if c:IsSetCard(SET_NEKROZ) or c:IsSetCard(SET_ZEFRA) then return false end
 	return (sumtype&SUMMON_TYPE_PENDULUM)==SUMMON_TYPE_PENDULUM
-end
-function s.condition(e,tp,eg,ep,ev,re,r,rp)
-	return e:GetHandler():IsSummonType(SUMMON_TYPE_PENDULUM)
 end
 function s.target(rittg)
 	return function(e,tp,eg,ep,ev,re,r,rp)

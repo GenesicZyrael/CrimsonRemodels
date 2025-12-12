@@ -13,7 +13,7 @@ function s.initial_effect(c)
 	e1:SetCountLimit(1,id)
 	e1:SetTarget(s.tptg)
 	e1:SetOperation(s.tpop)
-	c:RegisterEffect(e1,false,CUSTOM_REGISTER_FLIP)
+	c:RegisterEffect(e1)
 	--splimit
 	local e2=Effect.CreateEffect(c)
 	e2:SetType(EFFECT_TYPE_FIELD)
@@ -30,10 +30,10 @@ function s.initial_effect(c)
 	e3:SetProperty(EFFECT_FLAG_CARD_TARGET+EFFECT_FLAG_DELAY)
 	e3:SetCode(EVENT_SPSUMMON_SUCCESS)
 	e3:SetCountLimit(1,id)
-	e3:SetCondition(s.condition)
+	e3:SetCondition(Condition.IsPendulumSummoned)
 	e3:SetTarget(s.target)
 	e3:SetOperation(s.operation)
-	c:RegisterEffect(e3,false,CUSTOM_REGISTER_ZEFRA)
+	c:RegisterEffect(e3)
 	local e4=e3:Clone()
 	e4:SetCode(EVENT_TO_GRAVE)
 	e4:SetCondition(aux.TRUE)
@@ -59,9 +59,6 @@ function s.tpop(e,tp,eg,ep,ev,re,r,rp)
 	end
 end
 
-function s.condition(e,tp,eg,ep,ev,re,r,rp)
-	return e:GetHandler():IsSummonType(SUMMON_TYPE_PENDULUM)
-end
 function s.cfilter(c)
 	return c:IsSetCard(SET_ZEFRA)
 end

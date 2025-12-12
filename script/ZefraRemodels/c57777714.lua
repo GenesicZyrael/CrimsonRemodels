@@ -26,8 +26,12 @@ function s.initial_effect(c)
 	c:RegisterEffect(e3)
 	local e4=e3:Clone()
 	e4:SetCode(EVENT_SPSUMMON_SUCCESS)
+	e4:SetCondition(Condition.IsPendulumSummoned)
+	c:RegisterEffect(e4)
+	local e4=e3:Clone()
+	e4:SetCode(EVENT_SPSUMMON_SUCCESS)
 	e4:SetCondition(s.condition)
-	c:RegisterEffect(e4,false,CUSTOM_REGISTER_ZEFRA)
+	c:RegisterEffect(e4)
 end
 s.listed_series={SET_RITUAL_BEAST,SET_ZEFRA}
 s.listed_names={id}
@@ -36,8 +40,8 @@ function s.splimit(e,c,sump,sumtype,sumpos,targetp)
 	return (sumtype&SUMMON_TYPE_PENDULUM)==SUMMON_TYPE_PENDULUM
 end
 function s.condition(e,tp,eg,ep,ev,re,r,rp)
-	return e:GetHandler():IsSummonType(SUMMON_TYPE_PENDULUM)
-		or re and ( re:GetHandler():IsSetCard(SET_RITUAL_BEAST) or re:GetHandler():IsSetCard(SET_ZEFRA) )
+	return re and ( re:GetHandler():IsSetCard(SET_RITUAL_BEAST) or re:GetHandler():IsSetCard(SET_ZEFRA) )
+		and not e:GetHandler():IsSummonType(SUMMON_TYPE_PENDULUM)
 end
 function s.filter(c,e,tp)
 	return (c:IsSetCard(SET_RITUAL_BEAST) or c:IsSetCard(SET_ZEFRA)) and not c:IsCode(id) and c:IsCanBeSpecialSummoned(e,0,tp,false,false)
